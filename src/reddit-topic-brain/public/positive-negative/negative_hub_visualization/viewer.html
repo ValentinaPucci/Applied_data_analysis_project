@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Node Removal Viewer (targeted)</title>
+  <style>
+    body {
+      margin: 0; background: #000; color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .wrap { width: min(1400px, 96vw); padding: 14px 10px 24px; }
+    .controls {
+      display: flex; gap: 12px; align-items: center; justify-content: center;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    input[type="range"] { width: min(900px, 90vw); }
+    .label { font-size: 14px; opacity: 0.9; }
+    img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="controls">
+      <span class="label">Mode: <b>targeted</b></span>
+      <span class="label">Removed nodes: <b id="kLabel">0</b> / 18</span>
+      <input id="k" type="range" min="0" max="18" step="1" value="0"/>
+    </div>
+    <img id="frame" src="./images/step_000.png" alt="frame"/>
+  </div>
+
+  <script>
+    const slider = document.getElementById('k');
+    const frame  = document.getElementById('frame');
+    const label  = document.getElementById('kLabel');
+
+    function pad3(n) { return String(n).padStart(3, '0'); }
+
+    function update() {
+      const k = Number(slider.value);
+      label.textContent = k;
+      frame.src = "./images/step_" + pad3(k) + ".png";
+    }
+
+    slider.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Category Graph Viewer</title>
+<style>
+body { margin:0; background:black; color:white; font-family:system-ui; }
+.controls {
+  position: sticky;
+  top: 0;
+  background: black;
+  padding: 14px;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  z-index: 10;
+}
+.viewer { padding-top: 20px; display:flex; justify-content:center; }
+img { width: min(1600px, 96vw); border-radius: 10px; }
+select { background:#111; color:white; border:1px solid #444; padding:6px 10px; }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <label>Style <select id="style"></select></label>
+  <label>Source <select id="source"></select></label>
+</div>
+
+<div class="viewer">
+  <img id="img"/>
+</div>
+
+<script>
+const meta = {"sources": ["Animals, Plants and Home", "Art, Design and Crafts", "Business, Finance and Crypto", "Fashion", "Funny/Memes", "Health and Fitness", "History and Culture", "Music", "News and Politics", "Philosophy, Religion and Spirituality", "Pictures, Videos and GIFs", "Psychedelics/Drugs/Hallucinogens", "Reading, Writing and Education", "Relationships and Sex", "Sciences and Engineering", "Sports and Games", "TV, Movies and Gaming", "Technology", "Travel and Food"], "slug": {"Animals, Plants and Home": "animals_plants_and_home", "Art, Design and Crafts": "art_design_and_crafts", "Business, Finance and Crypto": "business_finance_and_crypto", "Fashion": "fashion", "Funny/Memes": "funnymemes", "Health and Fitness": "health_and_fitness", "History and Culture": "history_and_culture", "Music": "music", "News and Politics": "news_and_politics", "Philosophy, Religion and Spirituality": "philosophy_religion_and_spirituality", "Pictures, Videos and GIFs": "pictures_videos_and_gifs", "Psychedelics/Drugs/Hallucinogens": "psychedelicsdrugshallucinogens", "Reading, Writing and Education": "reading_writing_and_education", "Relationships and Sex": "relationships_and_sex", "Sciences and Engineering": "sciences_and_engineering", "Sports and Games": "sports_and_games", "TV, Movies and Gaming": "tv_movies_and_gaming", "Technology": "technology", "Travel and Food": "travel_and_food"}, "styles": {"Binary (+ / \u2212)": "binary", "Heatmap (+ proportion)": "heatmap"}};
+const style = document.getElementById("style");
+const source = document.getElementById("source");
+const img = document.getElementById("img");
+
+for (const [k,v] of Object.entries(meta.styles)) {
+  let o=document.createElement("option"); o.value=v; o.textContent=k; style.appendChild(o);
+}
+for (const s of meta.sources) {
+  let o=document.createElement("option"); o.value=s; o.textContent=s; source.appendChild(o);
+}
+
+function update() {
+  img.src = `images/${style.value}__${meta.slug[source.value]}.png`;
+}
+style.onchange = update;
+source.onchange = update;
+update();
+</script>
+
+</body>
+</html>

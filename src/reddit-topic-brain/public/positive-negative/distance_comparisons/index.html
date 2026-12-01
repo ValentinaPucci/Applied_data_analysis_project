@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dashboard</title>
+<style>
+  body { margin:0; background:#000; color:#fff; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+  .controls {
+    position: sticky; top:0; z-index:10;
+    background:#000; padding:14px 14px;
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+    border-bottom:1px solid #222;
+  }
+  label { font-size:18px; }
+  select {
+    font-size:18px; padding:8px 12px; margin-left:10px;
+    background:#111; color:#fff; border:1px solid #444; border-radius:10px;
+  }
+  .wrap { padding-top:16px; padding-bottom:18px; }
+
+  .grid {
+    display:grid;
+    grid-template-columns: 1.15fr 1.0fr;
+    gap: 18px;
+    align-items:start;
+    width:min(1700px,98vw);
+    margin:0 auto;
+    padding:0 10px;
+  }
+
+  .leftWrap {
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap:10px;
+    align-items:start;
+  }
+
+  .panel-title { font-size:16px; opacity:0.85; margin:8px 0 10px; text-align:center; }
+  img { width:100%; height:auto; display:block; border-radius:12px; }
+  #imgCbar { width:105px; display:none; }
+
+  @media (max-width:1200px) {
+    .grid { grid-template-columns: 1fr; width:min(980px,98vw); }
+    .leftWrap { grid-template-columns: 1fr; }
+    #imgCbar { width:100%; max-width:220px; }
+  }
+</style>
+</head>
+<body>
+  <div class="controls">
+    <label>Left style: <select id="style"></select></label>
+    <label>Source category: <select id="source"></select></label>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="panel-title">Network graph deconstructed to show links ordered by embedding distance</div>
+        <div class="leftWrap">
+          <img id="imgLeft" alt="left"/>
+          <img id="imgCbar" src="images/heatmap_colorbar.png" alt="colorbar"/>
+        </div>
+      </div>
+      <div>
+        <div class="panel-title">Distance vs positivity (binned)</div>
+        <img id="imgRight" alt="right"/>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const meta = {"sources": ["Animals, Plants and Home", "Art, Design and Crafts", "Business, Finance and Crypto", "Fashion", "Funny/Memes", "Health and Fitness", "History and Culture", "Music", "News and Politics", "Philosophy, Religion and Spirituality", "Pictures, Videos and GIFs", "Psychedelics/Drugs/Hallucinogens", "Reading, Writing and Education", "Relationships and Sex", "Sciences and Engineering", "Sports and Games", "TV, Movies and Gaming", "Technology", "Travel and Food"], "slug": {"Animals, Plants and Home": "animals_plants_and_home", "Art, Design and Crafts": "art_design_and_crafts", "Business, Finance and Crypto": "business_finance_and_crypto", "Fashion": "fashion", "Funny/Memes": "funnymemes", "Health and Fitness": "health_and_fitness", "History and Culture": "history_and_culture", "Music": "music", "News and Politics": "news_and_politics", "Philosophy, Religion and Spirituality": "philosophy_religion_and_spirituality", "Pictures, Videos and GIFs": "pictures_videos_and_gifs", "Psychedelics/Drugs/Hallucinogens": "psychedelicsdrugshallucinogens", "Reading, Writing and Education": "reading_writing_and_education", "Relationships and Sex": "relationships_and_sex", "Sciences and Engineering": "sciences_and_engineering", "Sports and Games": "sports_and_games", "TV, Movies and Gaming": "tv_movies_and_gaming", "Technology": "technology", "Travel and Food": "travel_and_food"}, "styles": {"Binary (+ / −)": "binary", "Heatmap (+ proportion)": "heatmap"}};
+  const styleSel = document.getElementById("style");
+  const sourceSel = document.getElementById("source");
+  const imgLeft  = document.getElementById("imgLeft");
+  const imgRight = document.getElementById("imgRight");
+  const imgCbar  = document.getElementById("imgCbar");
+
+  for (const [label, id] of Object.entries(meta.styles)) {
+    const o = document.createElement("option");
+    o.value = id; o.textContent = label;
+    styleSel.appendChild(o);
+  }
+  for (const s of meta.sources) {
+    const o = document.createElement("option");
+    o.value = s; o.textContent = s;
+    sourceSel.appendChild(o);
+  }
+
+  function update() {
+    const source = sourceSel.value;
+    const slug = meta.slug[source];
+    const style = styleSel.value;
+
+    imgLeft.src  = `images/left_${style}__${slug}.png`;
+    imgRight.src = `images/right_bins__${slug}.png`;
+
+    imgCbar.style.display = (style === "heatmap") ? "block" : "none";
+  }
+
+  styleSel.addEventListener("change", update);
+  sourceSel.addEventListener("change", update);
+
+  styleSel.selectedIndex = 0;
+  sourceSel.selectedIndex = 0;
+  update();
+</script>
+</body>
+</html>
